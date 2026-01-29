@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Joyeux 23 ans ✨ - Site Professionnel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un site web élégant et interactif pour célébrer l'anniversaire de [Nom de ton amie].">
+  <meta name="author" content="Ton Nom">
+
+  <!-- Polices Google Fonts pour un look professionnel -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- React -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Framer Motion -->
+  <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e); /* Fond plus sombre et professionnel */
+      color: #ffffff;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Navigation professionnelle */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    nav h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff5ec4;
+    }
+
+    /* Sections améliorées */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 60px; /* Espace pour la nav */
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ff5ec4, #5f6cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      opacity: 0.9;
+      max-width: 800px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* Canvas 3D en arrière-plan */
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    /* Bouton amélioré */
+    button {
+      margin-top: 40px;
+      padding: 18px 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5ec4, #5f6cff);
+      color: white;
+      box-shadow: 0 4px 20px rgba(255, 94, 196, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 30px rgba(255, 94, 196, 0.6);
+    }
+
+    /* Formulaire pour messages personnalisés */
+    .message-form {
+      margin-top: 30px;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .message-form input, .message-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .message-form input::placeholder, .message-form textarea::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .message-form button {
+      width: 100%;
+      padding: 14px;
+      background: #5f6cff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .message-form button:hover {
+      background: #4a5ae9;
+    }
+
+    /* Overlay subtil */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.03), rgba(0,0,0,0.8) 70%);
+      pointer-events: none;
+    }
+
+    /* Footer professionnel */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Responsive pour mobile */
+    @media (max-width: 768px) {
+      nav {
+        padding: 10px 20px;
+      }
+      nav ul {
+        gap: 10px;
+      }
+      section {
+        padding: 100px 20px 60px;
+      }
+      h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+      }
+      p {
+        font-size: clamp(1rem, 5vw, 1.3rem);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div class="overlay"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <h2>Joyeux Anniversaire</h2>
+    <ul>
+      <li><a href="#section1">Aujourd’hui</a></li>
+      <li><a href="#section2">23 Ans</a></li>
+      <li><a href="#section3">Message</a></li>
+      <li><a href="#section4">Célébration</a></li>
+    </ul>
+  </nav>
+
+  <div id="root"></div>
+
+  <!-- Footer -->
+  <footer>
+    Créé avec ❤️ pour [Nom de ton amie] | © 2023
+  </footer>
+
+  <script>
+    const { motion } = window["framer-motion"];
+
+    /* ================== THREE.JS 3D BACKGROUND ================== */
+    const canvas = document.getElementById("bg");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+    renderer.setSize(innerWidth, innerHeight);
+
+    // Sphère avec matériaux plus professionnels (réflectivité accrue)
+    const geometry = new THREE.SphereGeometry(2.5, 64, 64);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xff5ec4,
+      roughness: 0.1,
+      metalness: 0.8,
+      emissive: 0x220011
+    });
+    const sphere = new THREE.Mesh(geometry, material);
+    scene.add(sphere);
+
+    // Lumières améliorées pour un rendu plus réaliste
+    const light1 = new THREE.PointLight(0xff88cc, 2);
+    light1.position.set(5, 5, 5);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0x5f6cff, 1.5);
+    light2.position.set(-5, -5, 5);
+    scene.add(light2);
+
+    // Lumière ambiante pour plus de profondeur
+    const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+    scene.add(ambientLight);
+
+    camera.position.z = 6;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      sphere.rotation.y += 0.002;
+      sphere.rotation.x += 0.001;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    /* ================== REACT APP ================== */
+    function App() {
+      const [message, setMessage] = React.useState('');
+      const [submitted, setSubmitted] = React.useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (message.trim()) {
+          alert(`Message envoyé : "${message}" - Merci pour ton souhait !`);
+          setSubmitted(true);
+        }
+      };
+
+      const fire = () => confetti({ particleCount: 300, spread: 160, origin: { y: 0.6 } });
+
+      return React.createElement("div", null,
+
+        // Section 1
+        React.createElement(motion.section, {
+          id: "section1",
+          initial: { opacity: 0, y: 50 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 1.5 }
+        },
+          React.createElement("h1", null, "Aujourd’hui ✨"),
+          React.createElement("p", null,
+            "Le temps s’arrête un instant pour célébrer quelqu’un d’exceptionnel : [Nom de ton amie]."
+          )
+        ),
+
+        // Section 2
+        React.createElement(motion.section, {
+          id: "section2",
+          initial: { y: 80, opacity: 0 },
+          whileInView: { y: 0, opacity: 1 },
+          transition: { duration: 1.2 }
+        },
+          React.createElement("h1", null, "23 ans 🎈"),
+          React.createElement("p", null,
+            "23 années de lumière, de sourires et de force. Et ce n’est que le début d’une aventure extraordinaire."
+          )
+        ),
+
+        // Section 3 avec formulaire
+        React.createElement(motion.section, {
+          id: "section3",
+          initial: { scale: 0.9, opacity: 0 },
+          whileInView: { scale: 1, opacity: 1 },
+          transition: { duration: 1.3 }
+        },
+          React.createElement("h1", null, "Un message pour toi 💖"),
+          React.createElement("p", null,
+            "Que cette nouvelle année t’apporte exactement ce que ton cœur mérite. Laisse un message ci-dessous !"
+          ),
+          React.createElement("form", { className: "message-form", onSubmit: handleSubmit },
+            React.createElement("input", {
+              type: "text",
+              placeholder: "Ton nom",
+              required: true
+            }),
+            React.createElement("textarea", {
+              placeholder: "Écris ton message d'anniversaire...",
+              rows: 4,
+              value: message,
+              onChange: (e) => setMessage(e.target.value),
+              required: true
+            }),
+            React.createElement("button", { type: "submit" }, submitted ? "Envoyé !" : "Envoyer le message")
+          )
+        ),
+
+        // Section 4
+        React.createElement(motion.section, {
+          id: "section4",
+          initial: { opacity: 0 },
+          whileInView: { opacity: 1 },
+          transition: { duration: 1.5 }
+        },
+          React.createElement("h1", null, "Joyeux anniversaire 🎂"),
+          React.createElement("p", null,
+            "Clique pour lancer une pluie de confettis et célébrer ce moment magique."
+          ),
+          React.createElement("button", { onClick: fire },
+            "🎉 Fêter tes 23 ans 🎉"
+          )
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      React.createElement(App)
+    );
+  </script>
+</body>
+</html>
